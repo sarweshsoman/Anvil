@@ -1,0 +1,17 @@
+{
+  "name": "api-visualizer",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "frontend": "npm --prefix frontend run dev",
+    "backend": "cd backend && .venv/bin/uvicorn app.main:app --reload --port 8000",
+    "build": "npm --prefix frontend run build",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "concurrently": "^9.1.0"
+  }
+}

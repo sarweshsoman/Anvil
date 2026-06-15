@@ -1,0 +1,23 @@
+from django.db import models
+
+{% for model in models %}
+class {{ model.class_name }}(models.Model):
+{% for col in model.columns if col.pk %}
+{% if col.type == 'uuid' %}
+    {{ col.name }} = models.UUIDField(primary_key=True)
+{% else %}
+    {{ col.name }} = models.AutoField(primary_key=True)
+{% endif %}
+{% endfor %}
+{% for field in model.fields %}
+    {{ field.name }} = {{ field.django_type }}({{ field.args }})
+{% endfor %}
+
+    class Meta:
+        managed = False
+        db_table = '{{ model.table_name }}'
+
+    def __str__(self):
+        return str(self.pk)
+
+{% endfor %}

@@ -1,0 +1,12 @@
+from rest_framework import viewsets
+
+from .models import {{ model_imports }}
+from .serializers import {{ serializer_imports }}
+
+
+{% for chain in chains %}
+class {{ chain.class_name }}ViewSet(viewsets.ModelViewSet):
+    queryset = {{ chain.class_name }}.objects.all()
+    serializer_class = {{ chain.class_name }}Serializer
+
+{% endfor %}

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: apiviz
+      POSTGRES_PASSWORD: apiviz
+      POSTGRES_DB: apiviz
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./seed/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apiviz -d apiviz"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

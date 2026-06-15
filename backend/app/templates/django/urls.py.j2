@@ -1,0 +1,13 @@
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+
+from .views import {{ viewset_imports }}
+
+router = DefaultRouter()
+{% for chain in chains %}
+router.register(r'{{ chain.table_name }}', {{ chain.class_name }}ViewSet, basename='{{ chain.singular }}')
+{% endfor %}
+
+urlpatterns = [
+    path('api/', include(router.urls)),
+]
